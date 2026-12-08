@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import '@picocss/pico/css/pico.min.css'
+import './tokens.css'
+import './chrome.css'
 import '@blocknote/mantine/style.css'
 import './index.css'
 import { WitPinsProvider } from './context/WitPinsContext'

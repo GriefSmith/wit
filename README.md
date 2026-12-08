@@ -41,6 +41,7 @@ WIT_PAGES_ROOT=/Users/you/Documents/notes
 
 - **Using the editor** — the in-app pages **Getting Started** (`data/pages/sample-parent.md`) and **Your First Page** (`data/pages/sample-child.md`).
 - **Working on the engine** — [RUNBOOK.md](RUNBOOK.md) covers Make targets, the API, tests, and security notes.
+- **Style guide** — [docs/style-guide.md](docs/style-guide.md) is the source for engine color, type, and chrome.
 
 ---
 
