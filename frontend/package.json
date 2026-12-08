@@ -15,7 +15,6 @@
     "@blocknote/react": "^0.50.0",
     "@mantine/core": "^9.1.1",
     "@mantine/hooks": "^9.1.1",
-    "@picocss/pico": "^2.1.1",
     "fuse.js": "^7.3.0",
     "react": "^19.2.5",
     "react-arborist": "^3.5.0",

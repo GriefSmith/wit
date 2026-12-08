@@ -1,71 +1,3 @@
-/* Typography + palette: minimal editor / markdown notebook */
-
-:host,
-:root {
-  --wit-font-code: 'JetBrains Mono', ui-monospace, 'SF Mono', 'Menlo', 'Consolas', monospace;
-  --wit-font-mono: var(--wit-font-code);
-  /* Read/edit vs chrome: two distinct families; every preset overrides both. */
-  --wit-font-editor:
-    'Atkinson Hyperlegible', 'Inter', system-ui, 'Segoe UI', sans-serif;
-  --wit-font-sidebar:
-    'IBM Plex Sans', system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  /* Body size for the page editor only (gear “Size Bump”); dashboard chrome uses fixed rem steps. */
-  --wit-editor-body-font-size: 1rem;
-  --wit-paper: #f7f4eb;
-  --wit-paper-ink: #252219;
-  --wit-paper-muted: #5c574e;
-  --wit-paper-border: color-mix(in srgb, var(--wit-paper-ink) 14%, transparent);
-  --wit-paper-input: #fdfcf7;
-  --wit-paper-code-bg: #ebe4d4;
-
-  /* Matte charcoal (not pure black) — improves contrast vs warm ink. */
-  --wit-dark-bg: #1c1c1c;
-  --wit-dark-ink: #d8d3ca;
-  --wit-dark-muted: #8a8580;
-  --wit-dark-border: #3a3a3a;
-  --wit-dark-input: #141414;
-  --wit-dark-code-bg: #252525;
-  --wit-dark-surface-card: #222222;
-  --wit-dark-surface-section: #2a2a2a;
-  --wit-dark-surface-dropdown: #1f1f1f;
-  --wit-dark-surface-active: #242424;
-  --wit-dark-surface-hover: #2e2e2e;
-  --wit-dark-heading-1: #ece9e4;
-  --wit-dark-heading-2: #e3dfd8;
-  --wit-dark-heading-4: #cec9c2;
-  --wit-dark-heading-5: #b8b3ac;
-  --wit-dark-code-ink: #b5b0a8;
-  --wit-dark-mark-bg: rgba(80, 120, 90, 0.35);
-  --wit-dark-mark-ink: #eef1ee;
-
-  /* Accent defaults (light + dark) */
-  --wit-accent-ink-light: #3d5a4a;
-  --wit-accent-bg-light: #3d5a4a;
-  --wit-accent-bg-hover-light: #334e41;
-  --wit-accent-focus-light: rgba(61, 90, 74, 0.35);
-  --wit-accent-inverse-light: #fdfcf7;
-  --wit-accent-tint-light: rgba(180, 140, 60, 0.28);
-  --wit-accent-selected-light: rgba(61, 90, 74, 0.16);
-
-  --wit-accent-ink-dark: #b8c2d4;
-  --wit-accent-bg-dark: #3f4a5c;
-  --wit-accent-bg-hover-dark: #4b576b;
-  --wit-accent-focus-dark: rgba(184, 194, 212, 0.44);
-  --wit-accent-inverse-dark: #0b0e13;
-  --wit-accent-tint-dark: rgba(120, 136, 164, 0.31);
-  --wit-accent-selected-dark: #323c4c;
-
-  --pico-font-family: var(--wit-font-sidebar);
-  --pico-font-family-monospace: var(--wit-font-code);
-  --pico-line-height: 1.65;
-  --pico-border-radius: 2px;
-  /* Shared with the header so the bar tracks the rail and the editor frame. */
-  --wit-sidebar-rail-inner: 2rem;
-  --wit-sidebar-rail-width: calc(var(--wit-sidebar-rail-inner) + 0.55rem);
-  --wit-sidebar-rail-gap: 0.35rem;
-  --wit-editor-frame: 1px;
-}
-
 /* Optional typefaces: `data-typeface` on <html> (set by Settings). */
 html[data-typeface='literary'] {
   --wit-font-editor:
@@ -105,59 +37,59 @@ html[data-size-bump='x1.5'] {
 :root:not([data-theme='dark']),
 [data-theme='light'] {
   color-scheme: light;
-  --pico-background-color: var(--wit-paper);
-  --pico-color: var(--wit-paper-ink);
-  --pico-muted-color: var(--wit-paper-muted);
-  --pico-muted-border-color: var(--wit-paper-border);
-  --pico-text-selection-color: var(--wit-accent-tint-light);
+  --wit-bg: var(--wit-paper);
+  --wit-ink: var(--wit-paper-ink);
+  --wit-muted: var(--wit-paper-muted);
+  --wit-border: var(--wit-paper-border);
+  --wit-selection: var(--wit-accent-tint-light);
 
-  --pico-primary: var(--wit-accent-ink-light);
-  --pico-primary-background: var(--wit-accent-bg-light);
-  --pico-primary-hover: color-mix(in srgb, var(--wit-accent-ink-light) 78%, black);
-  --pico-primary-hover-background: var(--wit-accent-bg-hover-light);
-  --pico-primary-focus: var(--wit-accent-focus-light);
-  --pico-primary-inverse: var(--wit-accent-inverse-light);
+  --wit-primary: var(--wit-accent-ink-light);
+  --wit-primary-bg: var(--wit-accent-bg-light);
+  --wit-primary-hover: color-mix(in srgb, var(--wit-accent-ink-light) 78%, black);
+  --wit-primary-bg-hover: var(--wit-accent-bg-hover-light);
+  --wit-primary-focus: var(--wit-accent-focus-light);
+  --wit-primary-inverse: var(--wit-accent-inverse-light);
 
-  --pico-secondary: #6b6458;
-  --pico-secondary-background: #8a8174;
-  --pico-secondary-hover-background: #756c61;
+  --wit-secondary: #6b6458;
+  --wit-secondary-bg: #8a8174;
+  --wit-secondary-bg-hover: #756c61;
+  --wit-secondary-inverse: #fff;
 
-  --pico-contrast: var(--wit-paper-ink);
-  --pico-contrast-background: #2a2620;
-  --pico-contrast-hover-background: #1a1815;
-  --pico-contrast-inverse: var(--wit-paper);
+  --wit-contrast: var(--wit-paper-ink);
+  --wit-contrast-bg: #2a2620;
+  --wit-contrast-bg-hover: #1a1815;
+  --wit-contrast-inverse: var(--wit-paper);
 
-  --pico-h1-color: #1e1c18;
-  --pico-h2-color: #252219;
-  --pico-h3-color: var(--wit-paper-ink);
-  --pico-h4-color: #2f2c26;
-  --pico-h5-color: #3a362f;
-  --pico-h6-color: var(--wit-paper-muted);
+  --wit-heading-1: #1e1c18;
+  --wit-heading-2: #252219;
+  --wit-heading-3: var(--wit-paper-ink);
+  --wit-heading-4: #2f2c26;
+  --wit-heading-5: #3a362f;
+  --wit-heading-6: var(--wit-paper-muted);
 
-  --pico-mark-background-color: rgba(220, 190, 120, 0.35);
-  --pico-mark-color: var(--wit-paper-ink);
-  --pico-code-background-color: var(--wit-paper-code-bg);
-  --pico-code-color: #4a453d;
+  --wit-mark-bg: rgba(220, 190, 120, 0.35);
+  --wit-mark-ink: var(--wit-paper-ink);
+  --wit-code-bg: var(--wit-paper-code-bg);
+  --wit-code-ink: #4a453d;
 
-  --pico-form-element-background-color: var(--wit-paper-input);
-  --pico-form-element-border-color: color-mix(in srgb, var(--wit-paper-ink) 18%, transparent);
-  --pico-form-element-color: var(--wit-paper-ink);
-  --pico-form-element-active-background-color: #fffefc;
+  --wit-form-bg: var(--wit-paper-input);
+  --wit-form-border: color-mix(in srgb, var(--wit-paper-ink) 18%, transparent);
+  --wit-form-ink: var(--wit-paper-ink);
+  --wit-form-active: #fffefc;
+  --wit-form-selected: #dfe3eb;
 
-  --pico-card-background-color: color-mix(in srgb, var(--wit-paper) 70%, #dcd3c4);
-  --pico-card-sectioning-background-color: color-mix(in srgb, var(--wit-paper) 55%, #d4cbb8);
-  --pico-card-border-color: var(--wit-paper-border);
+  --wit-card-bg: color-mix(in srgb, var(--wit-paper) 70%, #dcd3c4);
+  --wit-card-section: color-mix(in srgb, var(--wit-paper) 55%, #d4cbb8);
+  --wit-card-border: var(--wit-paper-border);
 
-  --pico-dropdown-background-color: var(--wit-paper-input);
-  --pico-dropdown-border-color: var(--wit-paper-border);
-  --pico-dropdown-hover-background-color: rgba(90, 80, 60, 0.08);
+  --wit-dropdown-bg: var(--wit-paper-input);
+  --wit-dropdown-border: var(--wit-paper-border);
+  --wit-dropdown-hover: rgba(90, 80, 60, 0.08);
 
-  --pico-box-shadow: none;
-  --pico-modal-overlay-background-color: rgba(60, 52, 40, 0.35);
-
+  --wit-shadow: none;
+  --wit-modal-overlay: rgba(60, 52, 40, 0.35);
   --wit-chrome-surface: color-mix(in srgb, var(--wit-paper) 82%, #c9bdad);
-
-  --pico-del-color: #934038;
+  --wit-del: #934038;
 }
 
 /* Optional accent presets for both themes:
@@ -406,130 +338,126 @@ html[data-bg-theme='ocean'],
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
-    --pico-background-color: var(--wit-dark-bg);
-    --pico-color: var(--wit-dark-ink);
-    --pico-muted-color: var(--wit-dark-muted);
-    --pico-muted-border-color: var(--wit-dark-border);
-    --pico-text-selection-color: var(--wit-accent-tint-dark);
+    --wit-bg: var(--wit-dark-bg);
+    --wit-ink: var(--wit-dark-ink);
+    --wit-muted: var(--wit-dark-muted);
+    --wit-border: var(--wit-dark-border);
+    --wit-selection: var(--wit-accent-tint-dark);
 
-    --pico-primary: var(--wit-accent-ink-dark);
-    --pico-primary-background: var(--wit-accent-bg-dark);
-    --pico-primary-hover: color-mix(in srgb, var(--wit-accent-ink-dark) 82%, white);
-    --pico-primary-hover-background: var(--wit-accent-bg-hover-dark);
-    --pico-primary-focus: var(--wit-accent-focus-dark);
+    --wit-primary: var(--wit-accent-ink-dark);
+    --wit-primary-bg: var(--wit-accent-bg-dark);
+    --wit-primary-hover: color-mix(in srgb, var(--wit-accent-ink-dark) 82%, white);
+    --wit-primary-bg-hover: var(--wit-accent-bg-hover-dark);
+    --wit-primary-focus: var(--wit-accent-focus-dark);
     /* Filled buttons: light label on saturated accent (not wit-accent-inverse-dark). */
-    --pico-primary-inverse: #fff;
-    --pico-secondary-inverse: #fff;
+    --wit-primary-inverse: #fff;
+    --wit-secondary-inverse: #fff;
 
-    --pico-secondary: #9ca398;
-    --pico-secondary-background: #4a5248;
-    --pico-secondary-hover-background: #5c665a;
+    --wit-secondary: #9ca398;
+    --wit-secondary-bg: #4a5248;
+    --wit-secondary-bg-hover: #5c665a;
 
-    --pico-contrast: var(--wit-dark-ink);
-    --pico-contrast-background: #eae6df;
-    --pico-contrast-hover-background: #ffffff;
-    --pico-contrast-inverse: #0d0d0d;
+    --wit-contrast: var(--wit-dark-ink);
+    --wit-contrast-bg: #eae6df;
+    --wit-contrast-bg-hover: #ffffff;
+    --wit-contrast-inverse: #0d0d0d;
 
-    --pico-h1-color: var(--wit-dark-heading-1);
-    --pico-h2-color: var(--wit-dark-heading-2);
-    --pico-h3-color: var(--wit-dark-ink);
-    --pico-h4-color: var(--wit-dark-heading-4);
-    --pico-h5-color: var(--wit-dark-heading-5);
-    --pico-h6-color: var(--wit-dark-muted);
+    --wit-heading-1: var(--wit-dark-heading-1);
+    --wit-heading-2: var(--wit-dark-heading-2);
+    --wit-heading-3: var(--wit-dark-ink);
+    --wit-heading-4: var(--wit-dark-heading-4);
+    --wit-heading-5: var(--wit-dark-heading-5);
+    --wit-heading-6: var(--wit-dark-muted);
 
-    --pico-mark-background-color: var(--wit-dark-mark-bg);
-    --pico-mark-color: var(--wit-dark-mark-ink);
-    --pico-code-background-color: var(--wit-dark-code-bg);
-    --pico-code-color: var(--wit-dark-code-ink);
+    --wit-mark-bg: var(--wit-dark-mark-bg);
+    --wit-mark-ink: var(--wit-dark-mark-ink);
+    --wit-code-bg: var(--wit-dark-code-bg);
+    --wit-code-ink: var(--wit-dark-code-ink);
 
-    --pico-form-element-background-color: var(--wit-dark-input);
-    --pico-form-element-border-color: var(--wit-dark-border);
-    --pico-form-element-color: var(--wit-dark-ink);
-    --pico-form-element-active-background-color: var(--wit-dark-surface-active);
-    --pico-form-element-selected-background-color: color-mix(
+    --wit-form-bg: var(--wit-dark-input);
+    --wit-form-border: var(--wit-dark-border);
+    --wit-form-ink: var(--wit-dark-ink);
+    --wit-form-active: var(--wit-dark-surface-active);
+    --wit-form-selected: color-mix(
       in srgb,
       var(--wit-accent-selected-dark) 58%,
       var(--wit-dark-bg)
     );
 
-    --pico-card-background-color: var(--wit-dark-surface-card);
-    --pico-card-sectioning-background-color: var(--wit-dark-surface-section);
-    --pico-card-border-color: var(--wit-dark-border);
+    --wit-card-bg: var(--wit-dark-surface-card);
+    --wit-card-section: var(--wit-dark-surface-section);
+    --wit-card-border: var(--wit-dark-border);
 
-    --pico-dropdown-background-color: var(--wit-dark-surface-dropdown);
-    --pico-dropdown-border-color: var(--wit-dark-border);
-    --pico-dropdown-hover-background-color: var(--wit-dark-surface-hover);
+    --wit-dropdown-bg: var(--wit-dark-surface-dropdown);
+    --wit-dropdown-border: var(--wit-dark-border);
+    --wit-dropdown-hover: var(--wit-dark-surface-hover);
 
-    --pico-box-shadow: none;
-    --pico-modal-overlay-background-color: rgba(0, 0, 0, 0.55);
-
+    --wit-shadow: none;
+    --wit-modal-overlay: rgba(0, 0, 0, 0.55);
     --wit-chrome-surface: var(--wit-dark-bg);
-
-    --pico-del-color: #c9665c;
+    --wit-del: #c9665c;
   }
 }
 
 [data-theme='dark'] {
   color-scheme: dark;
-  --pico-background-color: var(--wit-dark-bg);
-  --pico-color: var(--wit-dark-ink);
-  --pico-muted-color: var(--wit-dark-muted);
-  --pico-muted-border-color: var(--wit-dark-border);
-  --pico-text-selection-color: var(--wit-accent-tint-dark);
+  --wit-bg: var(--wit-dark-bg);
+  --wit-ink: var(--wit-dark-ink);
+  --wit-muted: var(--wit-dark-muted);
+  --wit-border: var(--wit-dark-border);
+  --wit-selection: var(--wit-accent-tint-dark);
 
-  --pico-primary: var(--wit-accent-ink-dark);
-  --pico-primary-background: var(--wit-accent-bg-dark);
-  --pico-primary-hover: color-mix(in srgb, var(--wit-accent-ink-dark) 82%, white);
-  --pico-primary-hover-background: var(--wit-accent-bg-hover-dark);
-  --pico-primary-focus: var(--wit-accent-focus-dark);
-  --pico-primary-inverse: #fff;
-  --pico-secondary-inverse: #fff;
+  --wit-primary: var(--wit-accent-ink-dark);
+  --wit-primary-bg: var(--wit-accent-bg-dark);
+  --wit-primary-hover: color-mix(in srgb, var(--wit-accent-ink-dark) 82%, white);
+  --wit-primary-bg-hover: var(--wit-accent-bg-hover-dark);
+  --wit-primary-focus: var(--wit-accent-focus-dark);
+  --wit-primary-inverse: #fff;
+  --wit-secondary-inverse: #fff;
 
-  --pico-secondary: #9ca398;
-  --pico-secondary-background: #4a5248;
-  --pico-secondary-hover-background: #5c665a;
+  --wit-secondary: #9ca398;
+  --wit-secondary-bg: #4a5248;
+  --wit-secondary-bg-hover: #5c665a;
 
-  --pico-contrast: var(--wit-dark-ink);
-  --pico-contrast-background: #eae6df;
-  --pico-contrast-hover-background: #ffffff;
-  --pico-contrast-inverse: #0d0d0d;
+  --wit-contrast: var(--wit-dark-ink);
+  --wit-contrast-bg: #eae6df;
+  --wit-contrast-bg-hover: #ffffff;
+  --wit-contrast-inverse: #0d0d0d;
 
-  --pico-h1-color: var(--wit-dark-heading-1);
-  --pico-h2-color: var(--wit-dark-heading-2);
-  --pico-h3-color: var(--wit-dark-ink);
-  --pico-h4-color: var(--wit-dark-heading-4);
-  --pico-h5-color: var(--wit-dark-heading-5);
-  --pico-h6-color: var(--wit-dark-muted);
+  --wit-heading-1: var(--wit-dark-heading-1);
+  --wit-heading-2: var(--wit-dark-heading-2);
+  --wit-heading-3: var(--wit-dark-ink);
+  --wit-heading-4: var(--wit-dark-heading-4);
+  --wit-heading-5: var(--wit-dark-heading-5);
+  --wit-heading-6: var(--wit-dark-muted);
 
-  --pico-mark-background-color: var(--wit-dark-mark-bg);
-  --pico-mark-color: var(--wit-dark-mark-ink);
-  --pico-code-background-color: var(--wit-dark-code-bg);
-  --pico-code-color: var(--wit-dark-code-ink);
+  --wit-mark-bg: var(--wit-dark-mark-bg);
+  --wit-mark-ink: var(--wit-dark-mark-ink);
+  --wit-code-bg: var(--wit-dark-code-bg);
+  --wit-code-ink: var(--wit-dark-code-ink);
 
-  --pico-form-element-background-color: var(--wit-dark-input);
-  --pico-form-element-border-color: var(--wit-dark-border);
-  --pico-form-element-color: var(--wit-dark-ink);
-  --pico-form-element-active-background-color: var(--wit-dark-surface-active);
-  --pico-form-element-selected-background-color: color-mix(
+  --wit-form-bg: var(--wit-dark-input);
+  --wit-form-border: var(--wit-dark-border);
+  --wit-form-ink: var(--wit-dark-ink);
+  --wit-form-active: var(--wit-dark-surface-active);
+  --wit-form-selected: color-mix(
     in srgb,
     var(--wit-accent-selected-dark) 58%,
     var(--wit-dark-bg)
   );
 
-  --pico-card-background-color: var(--wit-dark-surface-card);
-  --pico-card-sectioning-background-color: var(--wit-dark-surface-section);
-  --pico-card-border-color: var(--wit-dark-border);
+  --wit-card-bg: var(--wit-dark-surface-card);
+  --wit-card-section: var(--wit-dark-surface-section);
+  --wit-card-border: var(--wit-dark-border);
 
-  --pico-dropdown-background-color: var(--wit-dark-surface-dropdown);
-  --pico-dropdown-border-color: var(--wit-dark-border);
-  --pico-dropdown-hover-background-color: var(--wit-dark-surface-hover);
+  --wit-dropdown-bg: var(--wit-dark-surface-dropdown);
+  --wit-dropdown-border: var(--wit-dark-border);
+  --wit-dropdown-hover: var(--wit-dark-surface-hover);
 
-  --pico-box-shadow: none;
-  --pico-modal-overlay-background-color: rgba(0, 0, 0, 0.55);
-
+  --wit-shadow: none;
+  --wit-modal-overlay: rgba(0, 0, 0, 0.55);
   --wit-chrome-surface: var(--wit-dark-bg);
-
-  --pico-del-color: #c9665c;
+  --wit-del: #c9665c;
 }
 
 html,

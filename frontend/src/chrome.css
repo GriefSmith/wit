@@ -1,0 +1,288 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Pico scaled the root size with the viewport. Every rem in the app rides on it. */
+:root {
+  font-size: 100%;
+}
+
+@media (min-width: 576px) {
+  :root {
+    font-size: 106.25%;
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    font-size: 112.5%;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    font-size: 118.75%;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    font-size: 125%;
+  }
+}
+
+@media (min-width: 1536px) {
+  :root {
+    font-size: 131.25%;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--pico-background-color);
+  color: var(--pico-color);
+  font-family: var(--pico-font-family);
+  font-weight: var(--pico-font-weight);
+  line-height: var(--pico-line-height);
+}
+
+::selection {
+  background-color: var(--pico-text-selection-color);
+}
+
+/* Inline code and keys keep Pico's chip. Nested chips in pre stay off. */
+code,
+kbd,
+samp {
+  font-family: var(--pico-font-family-monospace);
+  font-size: 0.875em;
+  padding: 0.15em 0.35em;
+  border-radius: var(--pico-border-radius);
+  background: var(--pico-code-background-color);
+  color: var(--pico-code-color);
+}
+
+pre code {
+  padding: 0;
+  background: transparent;
+}
+
+.container {
+  width: 100%;
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: var(--pico-spacing);
+  padding-left: var(--pico-spacing);
+}
+
+@media (min-width: 576px) {
+  .container {
+    max-width: 510px;
+    padding-right: 0;
+    padding-left: 0;
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    max-width: 700px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    max-width: 950px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container {
+    max-width: 1200px;
+  }
+}
+
+@media (min-width: 1536px) {
+  .container {
+    max-width: 1450px;
+  }
+}
+
+a {
+  color: var(--pico-primary);
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  color: var(--pico-primary-hover);
+}
+
+button,
+[type='submit'],
+[type='reset'],
+[type='button'] {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border: var(--pico-border-width) solid var(--pico-primary-background);
+  border-radius: var(--pico-border-radius);
+  background: var(--pico-primary-background);
+  color: var(--pico-primary-inverse);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: var(--pico-font-weight);
+  line-height: var(--wit-line-height);
+  text-align: center;
+  cursor: pointer;
+}
+
+/*
+ * Hover is wrapped in :where so it ties with a single class. A class rule in
+ * index.css (.wit-crumb-action, .wit-tree-delete, ...) then keeps its own fill
+ * on hover, the way it did under Pico.
+ */
+:where(button, [type='submit'], [type='button']):hover:where(:not(:disabled)) {
+  background: var(--pico-primary-hover-background);
+  border-color: var(--pico-primary-hover-background);
+}
+
+button:disabled,
+[type='submit']:disabled,
+[type='button']:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+:where(button, [type='submit'], [type='button']).secondary {
+  background: var(--pico-secondary-background);
+  border-color: var(--pico-secondary-border);
+  color: var(--pico-secondary-inverse);
+}
+
+:where(button, [type='submit'], [type='button']).secondary:hover:where(:not(:disabled)) {
+  background: var(--pico-secondary-hover-background);
+  border-color: var(--pico-secondary-hover-border);
+}
+
+input:not(
+    [type='button'],
+    [type='submit'],
+    [type='reset'],
+    [type='checkbox'],
+    [type='radio'],
+    [type='file'],
+    [type='image'],
+    [type='range'],
+    [type='color']
+  ),
+select,
+textarea {
+  width: 100%;
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border: var(--pico-border-width) solid var(--pico-form-element-border-color);
+  border-radius: var(--pico-border-radius);
+  background: var(--pico-form-element-background-color);
+  color: var(--pico-form-element-color);
+  font: inherit;
+  line-height: 1.35;
+}
+
+/* The settings select keeps its chevron. */
+select {
+  appearance: none;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(136, 145, 164)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-position: center right 0.75rem;
+  background-size: 1rem auto;
+  background-repeat: no-repeat;
+}
+
+/* The settings checkbox keeps its box border and check mark. */
+input[type='checkbox'] {
+  appearance: none;
+  width: 1.25em;
+  height: 1.25em;
+  margin: 0;
+  border: 0.125rem solid var(--pico-form-element-border-color);
+  border-radius: var(--pico-border-radius);
+  background: var(--pico-form-element-background-color);
+  vertical-align: middle;
+  cursor: pointer;
+  accent-color: var(--pico-primary);
+}
+
+input[type='checkbox']:checked {
+  border-color: var(--pico-primary-background);
+  background-color: var(--pico-primary-background);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(255, 255, 255)' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+  background-position: center;
+  background-size: 0.75em auto;
+  background-repeat: no-repeat;
+}
+
+/* The gear summary is ink closed, muted open, green on focus; these beat the single-class color in index.css. */
+details summary {
+  line-height: 1rem;
+  list-style: none;
+  cursor: pointer;
+}
+
+details summary:not([role]) {
+  color: var(--pico-color);
+}
+
+details summary:focus:not([role]) {
+  color: var(--pico-primary-hover);
+}
+
+details[open] > summary:not([role]):not(:focus) {
+  color: var(--pico-muted-color);
+}
+
+button:focus-visible,
+[type='button']:focus-visible,
+[type='submit']:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: var(--wit-outline-width) solid var(--pico-primary-focus);
+  outline-offset: 2px;
+}
+
+/* Pico's article rule. Class `contrast` on these articles adds nothing in Pico. */
+article {
+  margin-bottom: var(--pico-spacing);
+  padding: var(--pico-spacing);
+  border-radius: var(--pico-border-radius);
+  background: var(--pico-card-background-color);
+  color: var(--pico-color);
+}
+
+dialog {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  max-width: none;
+  max-height: none;
+}
+
+/*
+ * An open dialog fills the viewport, centers its card and sits above the tree.
+ * Without it the non-modal delete and rename dialogs let the tree take their
+ * clicks, and the pin preview card drops to the top-left corner.
+ */
+dialog[open] {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 100%;
+  min-height: 100%;
+}

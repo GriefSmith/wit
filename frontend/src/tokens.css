@@ -1,0 +1,124 @@
+/* Typography + palette: minimal editor / markdown notebook */
+
+:root {
+  --wit-font-code: 'JetBrains Mono', ui-monospace, 'SF Mono', 'Menlo', 'Consolas', monospace;
+  --wit-font-mono: var(--wit-font-code);
+  /* Read/edit vs chrome: two distinct families; every preset overrides both. */
+  --wit-font-editor:
+    'Atkinson Hyperlegible', 'Inter', system-ui, 'Segoe UI', sans-serif;
+  --wit-font-sidebar:
+    'IBM Plex Sans', system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --wit-editor-body-font-size: 1rem;
+  --wit-font-weight: 400;
+  --wit-radius: 2px;
+  --wit-line-height: 1.65;
+  --wit-border-width: 0.0625rem;
+  --wit-outline-width: 0.125rem;
+  --wit-spacing: 1rem;
+  --wit-inverse: #fff;
+
+  --wit-paper: #f7f4eb;
+  --wit-paper-ink: #252219;
+  --wit-paper-muted: #5c574e;
+  --wit-paper-border: color-mix(in srgb, var(--wit-paper-ink) 14%, transparent);
+  --wit-paper-input: #fdfcf7;
+  --wit-paper-code-bg: #ebe4d4;
+
+  /* Matte charcoal (not pure black) — improves contrast vs warm ink. */
+  --wit-dark-bg: #1c1c1c;
+  --wit-dark-ink: #d8d3ca;
+  --wit-dark-muted: #8a8580;
+  --wit-dark-border: #3a3a3a;
+  --wit-dark-input: #141414;
+  --wit-dark-code-bg: #252525;
+  --wit-dark-surface-card: #222222;
+  --wit-dark-surface-section: #2a2a2a;
+  --wit-dark-surface-dropdown: #1f1f1f;
+  --wit-dark-surface-active: #242424;
+  --wit-dark-surface-hover: #2e2e2e;
+  --wit-dark-heading-1: #ece9e4;
+  --wit-dark-heading-2: #e3dfd8;
+  --wit-dark-heading-4: #cec9c2;
+  --wit-dark-heading-5: #b8b3ac;
+  --wit-dark-code-ink: #b5b0a8;
+  --wit-dark-mark-bg: rgba(80, 120, 90, 0.35);
+  --wit-dark-mark-ink: #eef1ee;
+
+  /* Accent defaults (light + dark) */
+  --wit-accent-ink-light: #3d5a4a;
+  --wit-accent-bg-light: #3d5a4a;
+  --wit-accent-bg-hover-light: #334e41;
+  --wit-accent-focus-light: rgba(61, 90, 74, 0.35);
+  --wit-accent-inverse-light: #fdfcf7;
+  --wit-accent-tint-light: rgba(180, 140, 60, 0.28);
+  --wit-accent-selected-light: rgba(61, 90, 74, 0.16);
+
+  --wit-accent-ink-dark: #b8c2d4;
+  --wit-accent-bg-dark: #3f4a5c;
+  --wit-accent-bg-hover-dark: #4b576b;
+  --wit-accent-focus-dark: rgba(184, 194, 212, 0.44);
+  --wit-accent-inverse-dark: #0b0e13;
+  --wit-accent-tint-dark: rgba(120, 136, 164, 0.31);
+  --wit-accent-selected-dark: #323c4c;
+
+  --wit-sidebar-rail-inner: 2rem;
+  --wit-sidebar-rail-width: calc(var(--wit-sidebar-rail-inner) + 0.55rem);
+  --wit-sidebar-rail-gap: 0.35rem;
+  --wit-editor-frame: 1px;
+
+  --pico-font-family: var(--wit-font-sidebar);
+  --pico-font-family-monospace: var(--wit-font-code);
+  --pico-font-weight: var(--wit-font-weight);
+  --pico-line-height: var(--wit-line-height);
+  --pico-border-radius: var(--wit-radius);
+  --pico-border-width: var(--wit-border-width);
+  --pico-outline-width: var(--wit-outline-width);
+  --pico-spacing: var(--wit-spacing);
+  --pico-inverse: var(--wit-inverse);
+
+  --pico-background-color: var(--wit-bg);
+  --pico-color: var(--wit-ink);
+  --pico-muted-color: var(--wit-muted);
+  --pico-muted-border-color: var(--wit-border);
+  --pico-text-selection-color: var(--wit-selection);
+  --pico-primary: var(--wit-primary);
+  --pico-primary-background: var(--wit-primary-bg);
+  --pico-primary-hover: var(--wit-primary-hover);
+  --pico-primary-hover-background: var(--wit-primary-bg-hover);
+  --pico-primary-focus: var(--wit-primary-focus);
+  --pico-primary-inverse: var(--wit-primary-inverse);
+  --pico-secondary: var(--wit-secondary);
+  --pico-secondary-background: var(--wit-secondary-bg);
+  --pico-secondary-hover-background: var(--wit-secondary-bg-hover);
+  --pico-secondary-inverse: var(--wit-secondary-inverse);
+  --pico-secondary-border: var(--wit-secondary-bg);
+  --pico-secondary-hover-border: var(--wit-secondary-bg-hover);
+  --pico-contrast: var(--wit-contrast);
+  --pico-contrast-background: var(--wit-contrast-bg);
+  --pico-contrast-hover-background: var(--wit-contrast-bg-hover);
+  --pico-contrast-inverse: var(--wit-contrast-inverse);
+  --pico-h1-color: var(--wit-heading-1);
+  --pico-h2-color: var(--wit-heading-2);
+  --pico-h3-color: var(--wit-heading-3);
+  --pico-h4-color: var(--wit-heading-4);
+  --pico-h5-color: var(--wit-heading-5);
+  --pico-h6-color: var(--wit-heading-6);
+  --pico-mark-background-color: var(--wit-mark-bg);
+  --pico-mark-color: var(--wit-mark-ink);
+  --pico-code-background-color: var(--wit-code-bg);
+  --pico-code-color: var(--wit-code-ink);
+  --pico-form-element-background-color: var(--wit-form-bg);
+  --pico-form-element-border-color: var(--wit-form-border);
+  --pico-form-element-color: var(--wit-form-ink);
+  --pico-form-element-active-background-color: var(--wit-form-active);
+  --pico-form-element-selected-background-color: var(--wit-form-selected);
+  --pico-card-background-color: var(--wit-card-bg);
+  --pico-card-sectioning-background-color: var(--wit-card-section);
+  --pico-card-border-color: var(--wit-card-border);
+  --pico-dropdown-background-color: var(--wit-dropdown-bg);
+  --pico-dropdown-border-color: var(--wit-dropdown-border);
+  --pico-dropdown-hover-background-color: var(--wit-dropdown-hover);
+  --pico-box-shadow: var(--wit-shadow);
+  --pico-modal-overlay-background-color: var(--wit-modal-overlay);
+  --pico-del-color: var(--wit-del);
+}
