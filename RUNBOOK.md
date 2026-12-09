@@ -19,6 +19,8 @@ Settings are environment variables. Copy [`.env.example`](.env.example) to `.env
 
 The full CORS default is `http://localhost:5173,http://localhost:5174,http://127.0.0.1:5173,http://127.0.0.1:5174`.
 
+The file view can switch this folder for the running server and writes `WIT_PAGES_ROOT`. A shell export of `WIT_PAGES_ROOT` still wins the next time wit starts.
+
 ## Make targets
 
 All targets run from the repo root. The Makefile uses [uv](https://docs.astral.sh/uv/) for the Python venv (`.venv`) and `npm` for the frontend.
