@@ -1738,7 +1738,78 @@ body:has(.wit-editor-mount[data-hidden='true']) > .bn-root {
 .wit-column-tree .wit-page-search {
   flex: 0 0 auto;
   max-width: 28rem;
-  margin: 0 0 0.75rem;
+  margin: 0.75rem 0 0;
+}
+
+.wit-column-tree .wit-page-search-results {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+
+.wit-pages-root {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
+  min-width: 0;
+}
+
+.wit-pages-root-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.wit-pages-root-label,
+.wit-pages-root-kicker {
+  flex: 0 0 auto;
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--pico-muted-color);
+}
+
+.wit-pages-root-path {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--wit-font-code);
+  font-size: 0.78rem;
+}
+
+.wit-pages-root-path-start {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wit-pages-root-path-end {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.wit-pages-root-hint {
+  margin: 0;
+  font-size: 0.82rem;
+}
+
+.wit-pages-root-now,
+.wit-pages-root-field {
+  display: block;
+  width: 100%;
+  font-family: var(--wit-font-code);
+}
+
+.wit-pages-root-row button {
+  flex: 0 0 auto;
+  margin-bottom: 0;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.85rem;
 }
 
 .wit-column-tree .wit-tree-wrap,
