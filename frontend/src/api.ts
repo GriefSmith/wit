@@ -123,3 +123,54 @@ export async function putOpener(id: string, body: OpenerPutBody): Promise<void> 
     throw new Error(text || r.statusText)
   }
 }
+
+export type PagesRootConfig = {
+  pages_root: string
+  shell_overrides_file: boolean
+  choose_folder: boolean
+}
+
+async function readDetail(response: Response): Promise<string> {
+  const text = await response.text()
+  try {
+    const body = JSON.parse(text) as { detail?: unknown }
+    if (typeof body.detail === 'string') {
+      return body.detail
+    }
+  } catch {
+    /* use the raw text */
+  }
+  return text || response.statusText || String(response.status)
+}
+
+export async function fetchPagesRoot(): Promise<PagesRootConfig> {
+  const response = await fetch('/config')
+  if (!response.ok) {
+    throw new Error(await readDetail(response))
+  }
+  return response.json() as Promise<PagesRootConfig>
+}
+
+export async function putPagesRoot(pagesRoot: string): Promise<PagesRootConfig> {
+  const response = await fetch('/config/pages-root', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ pages_root: pagesRoot }),
+  })
+  if (!response.ok) {
+    throw new Error(await readDetail(response))
+  }
+  return response.json() as Promise<PagesRootConfig>
+}
+
+export async function choosePagesFolder(): Promise<string | null> {
+  const response = await fetch('/config/choose-folder', { method: 'POST' })
+  if (response.status === 204) {
+    return null
+  }
+  if (!response.ok) {
+    throw new Error(await readDetail(response))
+  }
+  const body = (await response.json()) as { pages_root: string }
+  return body.pages_root
+}
