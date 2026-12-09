@@ -21,9 +21,20 @@ export function usePages() {
     }
   }, [])
 
+  const replacePages = useCallback(async () => {
+    try {
+      const payload = await fetchPages()
+      setData(payload)
+      setError(null)
+    } catch (e) {
+      setData({ pages: [], tags_index: {}, duplicate_warnings: [] })
+      setError(e instanceof Error ? e.message : 'Failed to load pages')
+    }
+  }, [])
+
   useEffect(() => {
     void refresh()
   }, [refresh])
 
-  return { data, error, loading, refresh }
+  return { data, error, loading, refresh, replacePages }
 }
