@@ -52,6 +52,26 @@ export function PagesRootBar({ changeDisabled, onChanged }: Props) {
     }
   }, [loadAttempt])
 
+  useEffect(() => {
+    if (!dialogOpen) {
+      return
+    }
+    function onKey(event: KeyboardEvent) {
+      if (event.key !== 'Escape') {
+        return
+      }
+      event.preventDefault()
+      event.stopPropagation()
+      if (browsing || applying) {
+        return
+      }
+      setDialogOpen(false)
+      setDialogError(null)
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [dialogOpen, browsing, applying])
+
   const busy = browsing || applying
   const changeEnabled = config !== null && loadError === null && !changeDisabled
   const parts = config ? splitPath(config.pages_root) : null
@@ -140,7 +160,7 @@ export function PagesRootBar({ changeDisabled, onChanged }: Props) {
         </p>
       ) : null}
       <dialog
-        className="wit-rename-dialog"
+        className="wit-pages-root-dialog"
         open={dialogOpen}
         aria-labelledby="wit-pages-root-title"
         onCancel={(event) => {
@@ -149,9 +169,9 @@ export function PagesRootBar({ changeDisabled, onChanged }: Props) {
         }}
       >
         {dialogOpen && config ? (
-          <>
+          <div className="wit-pages-root-card">
             <header>
-              <strong id="wit-pages-root-title">Read pages from this folder?</strong>
+              <strong id="wit-pages-root-title">Change pages root?</strong>
             </header>
             <p className="wit-pages-root-kicker">Now</p>
             <code className="wit-pages-root-now">{openedPath}</code>
@@ -185,10 +205,10 @@ export function PagesRootBar({ changeDisabled, onChanged }: Props) {
                 Keep this folder
               </button>
               <button type="button" disabled={busy} onClick={() => void useFolder()}>
-                Use this folder
+                Change
               </button>
             </div>
-          </>
+          </div>
         ) : null}
       </dialog>
     </div>

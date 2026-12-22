@@ -1728,6 +1728,7 @@ body:has(.wit-editor-mount[data-hidden='true']) > .bn-root {
 }
 
 .wit-column-tree {
+  position: relative;
   flex: 1 1 0;
   min-height: 0;
   display: flex;
@@ -1749,10 +1750,15 @@ body:has(.wit-editor-mount[data-hidden='true']) > .bn-root {
 .wit-pages-root {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: stretch;
   gap: 0.35rem;
+  box-sizing: border-box;
+  width: 100%;
   margin-bottom: 0.75rem;
   min-width: 0;
+  padding: 0.4rem 0.55rem;
+  border: var(--pico-border-width) solid var(--pico-muted-border-color);
+  border-radius: var(--wit-radius);
 }
 
 .wit-pages-root-row {
@@ -1807,9 +1813,75 @@ body:has(.wit-editor-mount[data-hidden='true']) > .bn-root {
 
 .wit-pages-root-row button {
   flex: 0 0 auto;
-  margin-bottom: 0;
-  padding: 0.35rem 0.65rem;
-  font-size: 0.85rem;
+  margin: 0;
+  padding: 0.12rem 0.4rem;
+  border-color: transparent;
+  background: transparent;
+  color: var(--pico-muted-color);
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+
+.wit-pages-root-row button:hover:not(:disabled) {
+  border-color: transparent;
+  background: transparent;
+  color: var(--pico-color);
+}
+
+.wit-column-tree .wit-pages-root-dialog[open] {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: safe center;
+  justify-content: safe center;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  overflow: auto;
+}
+
+.wit-pages-root-card {
+  box-sizing: border-box;
+  width: min(28rem, 100%);
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border: var(--pico-border-width) solid var(--pico-muted-border-color);
+  border-radius: var(--wit-radius);
+  background: var(--pico-background-color);
+  color: var(--pico-color);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.75rem;
+}
+
+.wit-pages-root-card > * {
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.wit-pages-root-card .wit-pages-root-now,
+.wit-pages-root-card .wit-pages-root-field {
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.wit-pages-root-card .wit-rename-actions {
+  width: 100%;
+}
+
+.wit-pages-root-card .wit-rename-actions button {
+  width: auto;
 }
 
 .wit-column-tree .wit-tree-wrap,
