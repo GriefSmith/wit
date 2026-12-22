@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
+import { missingPageFallbackSuppressed } from '../lib/missingPageFallback'
 import { blockJumpTarget, isScrollAnchor } from '../lib/scrollAnchor'
 import type { ScrollAnchor, ScrollTarget } from '../lib/scrollAnchor'
 import type { PageMeta } from '../types'
@@ -87,6 +88,7 @@ type Options = {
 export function usePageNavigation({ pages, pagesReady, canLeave, captureAnchor }: Options) {
   const [location, setLocation] = useState<PageLocation>(initialLocation)
   const currentIdRef = useRef(location.pageId)
+  const suppressAutoOpenRef = useRef(false)
   /** Page list current when `location.pageId` was set; a stale list must not evict it. */
   const pagesAtNavRef = useRef<PageMeta[] | null>(null)
   const pagesRef = useRef(pages)
@@ -103,6 +105,7 @@ export function usePageNavigation({ pages, pagesReady, canLeave, captureAnchor }
     currentIdRef.current = pageId
     pagesAtNavRef.current = pagesRef.current
     if (pageId) {
+      suppressAutoOpenRef.current = false
       writeLastLocation({ witPageId: pageId })
     }
     setLocation((prev) => ({ pageId, target, session: prev.session + 1 }))
@@ -149,6 +152,12 @@ export function usePageNavigation({ pages, pagesReady, canLeave, captureAnchor }
     },
     [commit],
   )
+
+  const closePage = useCallback(() => {
+    suppressAutoOpenRef.current = true
+    window.localStorage.removeItem(LAST_LOCATION_KEY)
+    replace(null)
+  }, [replace])
 
   /** Same page under a new id: the open editor (and its unsaved edits) stays. */
   const renameCurrent = useCallback((previousId: string, nextId: string) => {
@@ -224,6 +233,9 @@ export function usePageNavigation({ pages, pagesReady, canLeave, captureAnchor }
     if (!pagesReady) {
       return
     }
+    if (missingPageFallbackSuppressed(suppressAutoOpenRef.current)) {
+      return
+    }
     const current = location.pageId
     if (current && (pageIds.has(current) || pages === pagesAtNavRef.current)) {
       return
@@ -239,6 +251,7 @@ export function usePageNavigation({ pages, pagesReady, canLeave, captureAnchor }
     scrollTarget: location.target,
     editorSession: location.session,
     navigate,
+    closePage,
     renameCurrent,
     recordAnchor,
   }

@@ -44,7 +44,7 @@ App holds `columnMode`, either `"page"` or `"tree"`, in component state only. It
 
 The editor and the tree occupy the same column. The editor is hidden with `display: none` only when `columnMode` is `"tree"` and Hide UI is off. It stays mounted, so its text, dirty flag, and scroll position remain. Save and Reload call that editor while it is hidden. The tree mounts when the mode is `"tree"`. While Hide UI is on, the tree is hidden too.
 
-The column tree is search on top and `SidebarTree` with `interaction="manage"` under it. Search is the existing page-search field, including its shortcut hint. A hit sets the tree selection. Nodes stay open by default, and the tree scrolls to the selection, which is the behavior it has today.
+The column tree is search on top and `SidebarTree` with `interaction="manage"` under it. File-view stack order and the pages-folder control are specified in `docs/superpowers/specs/2026-12-08-pages-root-file-view-design.md`, which replaces this sentence's placement of search. Search is the existing page-search field, including its shortcut hint. A hit sets the tree selection. Nodes stay open by default, and the tree scrolls to the selection, which is the behavior it has today.
 
 In manage mode a click changes the selected row and leaves the column in tree mode. Double-clicking a name opens that page. The pencil still renames. Add, delete, drag, and New page stay, and their errors stay inline as they do today. A move that the tree rejects still fails the way it does today.
 

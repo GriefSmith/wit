@@ -37,6 +37,8 @@ Example `.env`:
 WIT_PAGES_ROOT=/Users/you/Documents/notes
 ```
 
+The file view can switch this folder for the running server and writes `WIT_PAGES_ROOT`. A shell export of `WIT_PAGES_ROOT` still wins the next time wit starts.
+
 ## More docs
 
 - **Using the editor** — the in-app pages **Getting Started** (`data/pages/sample-parent.md`) and **Your First Page** (`data/pages/sample-child.md`).

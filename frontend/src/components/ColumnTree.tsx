@@ -1,4 +1,5 @@
 import { PageSearch } from "./PageSearch";
+import { PagesRootBar } from "./PagesRootBar";
 import { SidebarTree } from "./SidebarTree";
 import type { PageMeta } from "../types";
 
@@ -6,6 +7,8 @@ type Props = {
   pages: PageMeta[];
   selectedId: string | null;
   unsavedPageId: string | null;
+  changeDisabled: boolean;
+  onPagesRootChanged: () => void | Promise<void>;
   onSelect: (id: string) => void;
   onOpen: (id: string) => void;
   onStructureChange: () => void | Promise<void>;
@@ -18,6 +21,8 @@ export function ColumnTree({
   pages,
   selectedId,
   unsavedPageId,
+  changeDisabled,
+  onPagesRootChanged,
   onSelect,
   onOpen,
   onStructureChange,
@@ -27,7 +32,10 @@ export function ColumnTree({
 }: Props) {
   return (
     <div className="wit-column-tree">
-      <PageSearch pages={pages} onSelect={onSelect} />
+      <PagesRootBar
+        changeDisabled={changeDisabled}
+        onChanged={onPagesRootChanged}
+      />
       <SidebarTree
         pages={pages}
         selectedId={selectedId}
@@ -39,6 +47,7 @@ export function ColumnTree({
         onPageDeleted={onPageDeleted}
         unsavedPageId={unsavedPageId}
       />
+      <PageSearch pages={pages} onSelect={onSelect} />
     </div>
   );
 }

@@ -5,12 +5,17 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
+from app.pages_root import note_shell_pages_root
+
 # Repo-root `.env` (optional, gitignored). Does not override existing env vars.
+# Record a shell WIT_PAGES_ROOT before load_dotenv fills one in.
 _wit_root = Path(__file__).resolve().parent.parent.parent
+note_shell_pages_root()
 load_dotenv(_wit_root / ".env")
 
 from fastapi import Body, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import Response
 
 from app.models import (
     CreatePageBody,
@@ -21,12 +26,18 @@ from app.models import (
     PatchPageMetaBody,
     PutPageBody,
 )
+from app.pages_root import (
+    PagesRootBody,
+    PagesRootError,
+    apply_pages_root,
+    choose_pages_folder,
+    config_payload,
+)
 from app.storage import (
     apply_editor_overlay_put,
     create_page,
     delete_editor_overlay,
     delete_page,
-    get_pages_root,
     is_valid_page_id,
     merge_opener_put,
     opener_get_payload,
@@ -204,5 +215,24 @@ def patch_meta(page_id: str, body: PatchPageMetaBody) -> PatchMetaResponse:
 
 
 @app.get("/config")
-def config() -> dict[str, str]:
-    return {"pages_root": str(get_pages_root())}
+def config() -> dict[str, str | bool]:
+    return config_payload()
+
+
+@app.put("/config/pages-root")
+def put_pages_root(body: PagesRootBody) -> dict[str, str | bool]:
+    try:
+        return apply_pages_root(body.pages_root)
+    except PagesRootError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc
+
+
+@app.post("/config/choose-folder", response_model=None)
+def post_choose_folder() -> Response | dict[str, str]:
+    try:
+        chosen = choose_pages_folder()
+    except PagesRootError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc
+    if chosen is None:
+        return Response(status_code=204)
+    return {"pages_root": chosen}

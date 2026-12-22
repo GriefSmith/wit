@@ -97,7 +97,7 @@ function TreeIcon() {
 }
 
 export default function App() {
-  const { data, error, refresh } = usePages();
+  const { data, error, refresh, replacePages } = usePages();
   const witPins = useWitPins();
   const [previewPin, setPreviewPin] = useState<WitPin | null>(null);
   const [accent, setAccent] = useState<AccentName>(() => readStoredAccent());
@@ -150,6 +150,7 @@ export default function App() {
     scrollTarget,
     editorSession,
     navigate,
+    closePage,
     renameCurrent,
     recordAnchor,
   } = usePageNavigation({
@@ -158,6 +159,12 @@ export default function App() {
     canLeave: canLeavePage,
     captureAnchor: captureEditorAnchor,
   });
+
+  const handlePagesRootChanged = useCallback(() => {
+    closePage();
+    setTreeSelectionId(null);
+    return replacePages();
+  }, [closePage, replacePages]);
 
   const sheet = useMemo(() => {
     if (!data || !resolvedSelectedId) {
@@ -581,6 +588,8 @@ export default function App() {
                     unsavedPageId={
                       editorHeader.dirty ? resolvedSelectedId : null
                     }
+                    changeDisabled={editorHeader.dirty}
+                    onPagesRootChanged={handlePagesRootChanged}
                     onSelect={setTreeSelectionId}
                     onOpen={openPage}
                     onStructureChange={handleStructureChange}
